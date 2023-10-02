@@ -26,4 +26,22 @@ class MenuBuilder:
 
     # Req 4
     def get_main_menu(self, restriction=None) -> List[Dict]:
-        pass
+        menu = []
+        for dish in self.menu_data.dishes:
+            if (
+                restriction not in dish.get_restrictions()
+            ):
+                ingredients = dish.get_ingredients()
+                have_ingredients = all(
+                    self.inventory.inventory.get(ingredient, 0) > 0
+                    for ingredient in ingredients
+                )
+                if have_ingredients:
+                    recipe = {
+                        "dish_name": dish.name,
+                        "ingredients": list(dish.get_ingredients()),
+                        "price": dish.price,
+                        "restrictions": list(dish.get_restrictions()),
+                    }
+                    menu.append(recipe)
+        return menu
