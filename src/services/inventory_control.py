@@ -27,8 +27,31 @@ class InventoryMapping:
 
     # Req 5.1
     def check_recipe_availability(self, recipe: Recipe) -> bool:
-        pass
+        estoque = []
+
+        for ingredient in recipe:
+            if (
+                ingredient in self.inventory
+                and self.inventory[ingredient] >= recipe[ingredient]
+            ):
+                estoque.append(True)
+            else:
+                estoque.append(False)
+            
+        if all(estoque):
+            return True
+        else:
+            return False
 
     # Req 5.2
     def consume_recipe(self, recipe: Recipe) -> None:
-        pass
+        boolean = self.check_recipe_availability(recipe)
+
+        if boolean:
+            for ingredient in recipe:
+                self.inventory[ingredient] = (
+                    self.inventory[ingredient] - recipe[ingredient]
+                    )
+        
+        else:
+            raise (ValueError)
